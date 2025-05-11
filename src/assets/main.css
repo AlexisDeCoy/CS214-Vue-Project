@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Pridi&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import './base.css' layer(base);
+@import 'tailwindcss';
+@tailwind;
+
+@theme {
+  --font-body: "Montserrat", sans-serif;
+  --font-header: 'Pridi';
+
+  --transition-duration-*: initial;
+  --transition-duration: 500ms;
+
+  --transition-property-max-height: max-height;
+  
+  --color-light: var(--color-gray-400);
+  --color-accent: var(--color-pink-600);
+  --color-dark-alt: var(--color-gray-800);
+  --color-dark: var(--color-gray-700);
+}
+
+@layer base {
+  *,
+  body,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer utilities {
+  #app {
+    color: white;
+    width: 100%;
+    padding: 3.5rem 2rem 0 2rem;
+    font-weight: normal;
+    min-height: 100vh;
+  }
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: var(--color-dark);
+  height: --spacing(16);
+  padding: --spacing(4) --spacing(3);
+  transition: 500ms;
+  &:hover,
+  &[open] {
+    background: var(--color-light);
+  }
+}
+
+.search {
+ font-size: var(--text-4xl);
+  line-height: var(--tw-leading, var(--text-4xl--line-height));
+  width: 100%;
+  border-radius: 0 1rem 1rem 1rem;
+  background: white;
+  color: var(--color-dark);
+  padding: --spacing(3) --spacing(2);
+}
+
+.accordion-content {
+  max-height: 0vh;
+  transition-duration: 500ms;
+  background: var(--color-dark-alt);
+  padding: 0 --spacing(4);
+  overflow: hidden;
+  font-size: var(--text-lg);
+  line-height: --spacing(7);
+  &[open] {
+    max-height: 100vh;
+  }
+  & .label,
+  label:not(.form-radio, .font-header) {
+    border-radius: --spacing(1.5) --spacing(1.5) 0 0;
+    background: var(--color-dark);
+    padding: 0 --spacing(1);
+    height: --spacing(7);
+    margin-bottom: --spacing(1);
+    display: inline-block;
+  }
+  & .label.header {
+    border-radius: --spacing(4) --spacing(4) 0 0;
+    background: var(--color-dark-alt);
+    padding: --spacing(3) --spacing(2);
+    height: --spacing(12);
+    margin-bottom: --spacing(1);
+    font-size: --spacing(6);
+    line-height: --spacing(8);
+    display: inline-block;
+  }
+}
+
+.page-tabs {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: --spacing(4);
+  margin-bottom: --spacing(1);
+  & .tab {
+    border: 1px solid transparent;
+    height: --spacing(16);
+    padding: --spacing(3);
+    border-radius: --spacing(4) --spacing(4) 0 0;
+    font-family: var(--font-header);
+    background: var(--color-dark-alt);
+    cursor: pointer;
+    position: relative;
+    transition: all;
+    transition-duration: 500ms;
+    dominant-baseline: central;
+    &.second {
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: calc(100% - 0.5rem);
+      z-index: 0;
+    }
+    &.active {
+      background: var(--color-dark);
+      z-index: 1;
+    }
+    &:not(.active):hover {
+      border-color: var(--color-accent);
+      z-index: 2;
+    }
+  }
+
+}
+
+.hover-item {
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  margin-left: calc(--spacing(2) * -1);
+  padding: 0 --spacing(2);
+  border: 1px solid transparent;
+  border-radius: --spacing(1);
+  cursor: pointer;
+  transform-origin: 1rem;
+  transition: 500ms;
+  background-color: inherit;
+  text-overflow: ellipsis;
+  text-wrap: nowrap;
+  &:hover {
+    border-color: var(--color-accent);
+    background: var(--color-dark-alt);
+    transform: scale(1.25);
+    max-width: fit-content;
+    z-index: 10;
+    text-wrap: wrap;
+  }
+  & div {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+  }
+  &:hover div {
+    overflow: visible;
+  }
+}
+
+.three-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  width: 100%;
+  background: var(--color-dark);
+  justify-content: space-between;
+  padding: 0 --spacing(4);
+  height: --spacing(16);
+  gap: --spacing(4);
+  align-items: center;
+  &.check {
+    grid-template-columns: 0.1fr 2fr 1fr 1fr;
+  }
+  &.header {
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-dark);
+    & div {
+      font-weight: 700;
+    }
+  }
+  & div {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    text-overflow: ellipsis;
+  }
+}
+
+
+.two-row {
+  display: grid;
+  grid-template-columns: 70% 30%;
+  width: 100%;
+  background: var(--color-dark);
+  justify-content: space-between;
+  padding: 0 --spacing(4);
+  height: --spacing(16);
+  align-items: center;
+  &.header {
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-dark);
+    &.has-label {
+      border-top-left-radius: 0;
+    }
+    & div {
+      font-weight: 700;
+    }
+  }
+  & div {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.form-input {
+  height: --spacing(8);
+  padding: --spacing(0.5) --spacing(1);
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  line-height: --spacing(7);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+  &select {
+    padding-left: 0;
+  }
+}
+
+.form-radio {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border-radius: --spacing(1);
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+}
+
+.detail-row {
+  display: flex;
+  gap: --spacing(4);
+  margin: --spacing(8) --spacing(3);
+  & .item{
+    flex: 1;
+    & .label {
+      border-radius: --spacing(1.5) --spacing(1.5) 0 0;
+      color: var(--color-accent);
+      background: transparent;
+      padding: 0 --spacing(1);
+      height: --spacing(7);
+      margin-bottom: --spacing(1);
+      display: inline-block;
+      font-size: var(--text-2xl);
+    }
+    & .content {
+      min-height: --spacing(8);
+      padding: --spacing(0.5) --spacing(1);
+      background: var(--color-dark);
+      font-size: var(--text-2xl);
+      line-height: --spacing(7);
+      border-radius: 0 0.5rem 0.5rem 0.5rem;
+      justify-content: space-between;
+    }
+  }
+}
+
+.rec-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: left;
+  padding: --spacing(3) --spacing(4);
+  border: 1px solid var(--color-accent);
+  transition: all;
+  transition-duration: 500ms;
+  border-radius: 1rem;
+  color: var(--color-accent);
+  background: var(--color-dark-alt);
+  &:disabled {
+    color: var(--color-light);
+    border-color: var(--color-light);
+  }
+  &:not(:disabled):hover {
+    color: white;
+    background: var(--color-accent);
+  }
+}
