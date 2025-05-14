@@ -45,12 +45,12 @@ On top of adding a fully interactive web interface, I created a few other featur
 # Technical Details
 
 ### Primary Technologies
-node.js - v22.14.0
-npm - v11.1.0
-tailwindcss - v4.1.6
-eslint -  v9.26.0
-vite - v6.3.5
-vue - v3.5.13
+- node.js - v22.14.0
+- npm - v11.1.0
+- tailwindcss - v4.1.6
+- eslint -  v9.26.0
+- vite - v6.3.5
+- vue - v3.5.13
 
 ### How to Compile and Run
 After cloning the repo, the following commands can be run (in the project root folder) to show a preview of the client environment, which runs over localhost. Note that node.js and npm are both necessary in order to run the commands. Additionally, my API keys are not included as part of the repo, but can be added to a `.env` file in the root folder with variables titled `VITE_CLIENT_ID` and `VITE_CLIENT_SECRET`.
