@@ -108,21 +108,19 @@ const resetClusters = () => {
         <div class="w-fit mb-1 bg-light justify-between items-center font-header px-4 py-3 rounded-t-2xl text-4xl">
           {{ cluster.starterSong.name }}
         </div>
-        <!-- CONTAINER -->
         <div class="w-full rounded-b-2xl rounded-tr-2xl">
-          <!-- HEADER -->
-          <!-- <div class="two-row header has-label">
-            <div>Username</div>
-            <div v-if="sort.type.includes('Mean')" class="text-right">Score</div>
-            <div v-if="sort.type == 'reviewCount'" class="text-right">Reviews</div>
-            <div v-if="sort.type == 'viewCount'" class="text-right">Views</div>
-          </div> -->
-          <!-- ROW -->
-          <div v-for="song in cluster.songs" :key="song"
-            class="two-row odd:!bg-dark-alt first:rounded-tr-2xl last:rounded-b-2xl">
-            <RouterLink :to="`/songs/${song.id}`" class="hover-item text-2xl">{{ song.name }}</RouterLink>
-            <div class="text-right">{{ song.artist.name }}</div>
-          </div>
+          <template v-if="cluster.songs.length > 0">
+            <div v-for="song in cluster.songs" :key="song"
+              class="two-row odd:!bg-dark-alt first:rounded-tr-2xl last:rounded-b-2xl">
+              <RouterLink :to="`/songs/${song.id}`" class="hover-item text-2xl">{{ song.name }}</RouterLink>
+              <div class="text-right">{{ song.artist.name }}</div>
+            </div>
+          </template>
+          <template v-else>
+            <div class="bg-dark-alt rounded-tr-2xl rounded-b-2xl px-4 py-3 text-2xl">
+              No recommendations found for this song
+            </div>
+          </template>
         </div>
       </div>
     </div>

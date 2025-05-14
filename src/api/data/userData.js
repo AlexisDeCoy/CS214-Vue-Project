@@ -372,7 +372,7 @@ const userData = [
     },
   },
   {
-    username: "FxckThisSong",
+    username: "ThisSongSux",
     favSong: "2frHN3k2l7UzpLQVgRRgqu",
     reviews: {
       "2frHN3k2l7UzpLQVgRRgqu": 1, // Chic Tweetz

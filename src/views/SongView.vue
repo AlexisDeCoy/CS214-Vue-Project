@@ -7,7 +7,7 @@ import ReviewGraphic from '@/components/ReviewGraphic.vue';
 const route = useRoute()
 const data = inject("data")
 const song = data.songs[route.params.id];
-const reviews = Object.values(song.reviews)
+const reviews = Object.values(song.reviews).sort((rev1, rev2) => rev1.user.username.localeCompare(rev2.user.username))
 const scoreColor = ["#b91c1c", "#f97316", "#eab308", "#15803d", "#2563eb"]
 
 song.viewCount++
